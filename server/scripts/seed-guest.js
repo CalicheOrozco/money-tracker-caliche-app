@@ -70,10 +70,10 @@ function buildTransactions () {
       add(day(1 + Math.floor(random() * 28)), 'Oxxo', -between(45, 140), 'Food', pick(['banorte', null]))
     }
     for (let i = 0; i < 3; i++) {
-      add(day(2 + Math.floor(random() * 26)), pick(['Uber Eats', 'Rappi', 'Tacos El Güero', 'Sushi Itto', 'Starbucks']), -between(120, 620), 'Food', pick(['amex', 'santander']))
+      add(day(2 + Math.floor(random() * 26)), pick(["McDonald's", 'Burger King', 'Uber Eats', 'Starbucks']), -between(120, 620), 'Fast Food', pick(['amex', 'santander']))
     }
     for (let i = 0; i < 3; i++) {
-      add(day(4 + Math.floor(random() * 24)), 'Pemex', -between(700, 1150), 'Car & Fuel', 'bbva', 'Gasolina')
+      add(day(4 + Math.floor(random() * 24)), 'Pemex', -between(700, 1150), 'Fuel', 'bbva', 'Gasolina')
     }
     for (let i = 0; i < 5; i++) {
       add(day(1 + Math.floor(random() * 28)), pick(['Uber', 'DiDi']), -between(85, 210), 'Transportation', 'santander')
@@ -86,7 +86,7 @@ function buildTransactions () {
     if (m === 3) {
       add(day(10), 'Volaris', -3890, 'Travel', 'santander', 'Vuelo a CDMX', ['viaje-cdmx'])
       add(day(11), 'Hotel Roma Norte', -4200, 'Travel', 'santander', '2 noches', ['viaje-cdmx'])
-      add(day(12), 'Contramar', -1350, 'Food', 'amex', 'Comida con amigos', ['viaje-cdmx'])
+      add(day(12), 'Contramar', -1350, 'Restaurants', 'amex', 'Comida con amigos', ['viaje-cdmx'])
     }
     if (m === 1) add(day(14), 'Regalo cumpleaños Ana', -850, 'Gifts & Donations', 'bbva', '', ['regalo'])
     if (m === 2) add(day(6), 'Transferencia de Diego', 650, 'Friend Transfers', null, 'Cena compartida')
