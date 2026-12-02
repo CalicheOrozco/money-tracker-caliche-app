@@ -9,7 +9,8 @@ import {
 } from 'react'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import { api } from '../lib/api.js'
-import { CURRENCIES, DEFAULT_SETTINGS } from '../lib/constants.js'
+import { byUse } from '../lib/categoryOrder.js'
+import { CURRENCIES, DEFAULT_SETTINGS, EXPENSE, INCOME } from '../lib/constants.js'
 import { computeMetrics } from '../lib/metrics.js'
 import { matchAll, patternMatch, resolveMerchant } from '../lib/merchants.js'
 import { recurringState } from '../lib/recurring.js'
@@ -289,6 +290,11 @@ export function AppDataProvider ({ guest, children }) {
   }, [currency, privacy])
 
   const metrics = useMemo(() => computeMetrics(transactions, range), [transactions, range])
+  // Category pickers list the most used first.
+  const categories = useMemo(
+    () => ({ income: byUse(INCOME, transactions), expense: byUse(EXPENSE, transactions) }),
+    [transactions]
+  )
   const recurring = useMemo(
     () => recurringState(transactions, overrides.items, manualRecurring.items),
     [transactions, overrides.items, manualRecurring.items]
@@ -307,7 +313,7 @@ export function AppDataProvider ({ guest, children }) {
   const value = useMemo(
     () => ({
       guest, userID, settings, transactions, cards, loading, range, setRange, privacy, setPrivacy,
-      hidden, setHidden, setToast, showToast, showError, format, metrics,
+      hidden, setHidden, setToast, showToast, showError, format, metrics, categories,
       recurring, manualRecurring, rules, overrides, ruleFor, merchants, merchantIgnores, merchantOf, merchantFor, autoMatch, cardFilter, setCardFilter, openNew, openEdit,
       closeDrawer, reload, saveTransaction, removeTransaction, saveCard, renameCard, removeCard,
       deleteAllTransactions, transfers, transferDismissals, transferList, transferHints, saveTransfer, removeTransfer,
@@ -315,7 +321,7 @@ export function AppDataProvider ({ guest, children }) {
     }),
     [
       guest, userID, settings, transactions, cards, loading, range, privacy, hidden, setHidden,
-      showToast, showError, format, metrics, recurring, rules, overrides, ruleFor,
+      showToast, showError, format, metrics, categories, recurring, rules, overrides, ruleFor,
       merchants, merchantIgnores, merchantOf, merchantFor, autoMatch, manualRecurring,
       cardFilter, openNew, openEdit, closeDrawer, reload, saveTransaction, removeTransaction,
       saveCard, renameCard, removeCard, deleteAllTransactions, transfers, transferDismissals, transferList, transferHints,

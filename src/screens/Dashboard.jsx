@@ -4,7 +4,7 @@ import TransactionGroups from '../components/TransactionGroups.jsx'
 import { CardLogo, ConfirmDialog, HideButton, Icon, Section, Spinner } from '../components/ui.jsx'
 import { useAppData } from '../data/AppData.jsx'
 import { downloadTransactionsCsv } from '../lib/csv.js'
-import { CATEGORY_ICON, EXPENSE, INCOME, RANGE_LABEL, SECTIONS } from '../lib/constants.js'
+import { CATEGORY_ICON, RANGE_LABEL, SECTIONS } from '../lib/constants.js'
 import { toISODate, parseDay } from '../lib/dates.js'
 import { safeToSpend } from '../lib/forecast.js'
 import { sparkPaths } from '../lib/metrics.js'
@@ -261,7 +261,7 @@ function Categories ({ onHide, chartsPath, onPick }) {
 }
 
 function Transactions ({ onHide, category, setCategory }) {
-  const { metrics, range, transferList, guest, showToast, cards, cardFilter, setCardFilter } = useAppData()
+  const { metrics, range, transferList, guest, showToast, cards, cardFilter, setCardFilter, categories } = useAppData()
   const location = useLocation()
   const [search, setSearch] = useState(location.state?.search || '')
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -360,8 +360,8 @@ function Transactions ({ onHide, category, setCategory }) {
           <select aria-label='Filter by category' value={category} onChange={e => setCategory(e.target.value)} className={selectClass}>
             <option value=''>All categories</option>
             {!guest && <option value={TRANSFERS}>Transfers</option>}
-            <optgroup label='Incomes'>{INCOME.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
-            <optgroup label='Bills'>{EXPENSE.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
+            <optgroup label='Incomes'>{categories.income.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
+            <optgroup label='Bills'>{categories.expense.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
           </select>
           <select aria-label='Filter by card' value={cardFilter} onChange={e => setCardFilter(e.target.value)} className={selectClass}>
             <option value=''>All cards</option>

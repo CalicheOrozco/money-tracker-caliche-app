@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Field, Icon, MoneyInput, Segmented, Spinner, inputClass, panelClass } from '../components/ui.jsx'
 import { useAppData } from '../data/AppData.jsx'
-import { CATEGORY_ICON, EXPENSE, INCOME } from '../lib/constants.js'
+import { CATEGORY_ICON } from '../lib/constants.js'
 import { parseDay, toISODate } from '../lib/dates.js'
 import { decimalOnly, toNumber } from '../lib/numbers.js'
 import { daysUntil, monthlyAmount } from '../lib/recurring.js'
@@ -20,7 +20,7 @@ const fromEntry = r => ({
 })
 
 function PaymentForm ({ initial, onClose }) {
-  const { manualRecurring, cards, transactions, format, showToast, showError } = useAppData()
+  const { manualRecurring, cards, transactions, format, showToast, showError, categories } = useAppData()
   const [form, setForm] = useState(initial)
   const [busy, setBusy] = useState(false)
   const patch = values => setForm(current => ({ ...current, ...values }))
@@ -86,7 +86,7 @@ function PaymentForm ({ initial, onClose }) {
       <Field label='Category' hint='optional'>
         <select value={form.category} onChange={e => patch({ category: e.target.value })} className={`${inputClass} bg-rail px-2.5`}>
           <option value=''>Other</option>
-          {(income ? INCOME : EXPENSE).map(([c]) => <option key={c} value={c}>{c}</option>)}
+          {(income ? categories.income : categories.expense).map(([c]) => <option key={c} value={c}>{c}</option>)}
         </select>
       </Field>
       <Field label={income ? 'Account' : 'Card'} hint='optional'>

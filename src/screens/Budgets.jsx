@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Icon, MoneyInput, Spinner, panelClass } from '../components/ui.jsx'
 import { useAppData } from '../data/AppData.jsx'
 import { useCollection } from '../data/useCollection.js'
-import { CATEGORY_ICON, EXPENSE } from '../lib/constants.js'
+import { CATEGORY_ICON } from '../lib/constants.js'
 import { decimalOnly, toNumber } from '../lib/numbers.js'
 import { currentMonthKey, expensesOf, inMonth, monthLabel, shiftMonth } from '../lib/periods.js'
 
@@ -56,7 +56,7 @@ function BudgetCard ({ budget, spent, last, projection, onSave, onRemove }) {
 }
 
 export default function Budgets () {
-  const { transactions, format, loading, showToast, showError } = useAppData()
+  const { transactions, format, loading, showToast, showError, categories } = useAppData()
   const budgets = useCollection('budgets', { onError: showError })
   const [category, setCategory] = useState('')
   const [amount, setAmount] = useState('')
@@ -80,7 +80,7 @@ export default function Budgets () {
   const totalSpent = rows.reduce((a, r) => a + r.spent, 0)
   const atRisk = rows.filter(r => r.projection > r.budget.limit).length
   const monthName = monthLabel(thisKey)
-  const options = EXPENSE.filter(([c]) => !budgets.items.some(b => b.category === c))
+  const options = categories.expense.filter(([c]) => !budgets.items.some(b => b.category === c))
   const canAdd = category && toNumber(amount) > 0
 
   async function add () {

@@ -3,13 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import { Icon, Spinner, panelClass } from '../components/ui.jsx'
 import { useAppData } from '../data/AppData.jsx'
 import { api } from '../lib/api.js'
-import { CATEGORY_ICON, EXPENSE, INCOME } from '../lib/constants.js'
+import { CATEGORY_ICON } from '../lib/constants.js'
 import { normalizeTag } from '../lib/tags.js'
 
 const fieldClass = 'h-9.5 rounded-[9px] border border-line-3 bg-rail px-2.5 text-sm text-ink outline-hidden focus:border-accent'
 
 export default function Rules () {
-  const { transactions, rules, format, loading, reload, setRange, showToast, showError } = useAppData()
+  const { transactions, rules, format, loading, reload, setRange, showToast, showError, categories } = useAppData()
   const navigate = useNavigate()
   const [form, setForm] = useState({ match: '', category: '', tag: '' })
   const [busy, setBusy] = useState(false)
@@ -82,8 +82,8 @@ export default function Rules () {
             <span>set category to</span>
             <select aria-label='Category' value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className={`${fieldClass} max-w-55 px-2`}>
               <option value=''>Category…</option>
-              <optgroup label='Incomes'>{INCOME.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
-              <optgroup label='Bills'>{EXPENSE.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
+              <optgroup label='Incomes'>{categories.income.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
+              <optgroup label='Bills'>{categories.expense.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
             </select>
             <span>and tag</span>
             <div className={`${fieldClass} flex w-32.5 items-center`}>

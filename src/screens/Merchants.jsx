@@ -5,7 +5,7 @@ import { ConfirmDialog, Icon, Spinner, Switch, inputClass, panelClass } from '..
 import { useAppData } from '../data/AppData.jsx'
 import { useBrandSearch } from '../data/useBrandSearch.js'
 import { logoSearchEnabled, useLogoConfig } from '../lib/brandfetch.js'
-import { CATEGORY_ICON, EXPENSE, INCOME } from '../lib/constants.js'
+import { CATEGORY_ICON } from '../lib/constants.js'
 import { daysAgo, parseDay } from '../lib/dates.js'
 import { matchAll, merchantKey, suggestPattern, titleCase } from '../lib/merchants.js'
 
@@ -43,7 +43,7 @@ function Option ({ on, onClick, children }) {
 
 // Side panel to create or edit a merchant, with a live preview of what it matches.
 function MerchantEditor ({ initial, onClose }) {
-  const { transactions, merchants, format, showToast, showError } = useAppData()
+  const { transactions, merchants, format, showToast, showError, categories } = useAppData()
   const [name, setName] = useState(initial.name)
   const [query, setQuery] = useState(initial.name)
   const [domain, setDomain] = useState(initial.domain)
@@ -372,8 +372,8 @@ function MerchantEditor ({ initial, onClose }) {
             <span className='text-xs font-medium text-muted'>Default category <span className='font-normal text-faint'>· optional</span></span>
             <select value={category} onChange={e => setCategory(e.target.value)} className={`${inputClass} px-2.5`}>
               <option value=''>None, keep each transaction’s category</option>
-              <optgroup label='Expenses'>{EXPENSE.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
-              <optgroup label='Incomes'>{INCOME.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
+              <optgroup label='Expenses'>{categories.expense.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
+              <optgroup label='Incomes'>{categories.income.map(([c]) => <option key={c} value={c}>{c}</option>)}</optgroup>
             </select>
             <span className='text-xs text-faint'>Applied to new transactions from this merchant.</span>
           </label>

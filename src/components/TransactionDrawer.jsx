@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppData, useAppUI } from '../data/AppData.jsx'
-import { EXPENSE, INCOME } from '../lib/constants.js'
 import { toISODate } from '../lib/dates.js'
 import { toNumber } from '../lib/numbers.js'
 import { MAX_SPLITS } from '../lib/splits.js'
@@ -165,7 +164,7 @@ function MerchantPicker ({ form, patch }) {
 }
 
 export default function TransactionDrawer () {
-  const { closeDrawer, cards, saveTransaction, removeTransaction, showToast, showError, format, ruleFor, guest, merchants, merchantFor, saveTransfer, removeTransfer, revertTransfer, convertToTransfer } = useAppData()
+  const { closeDrawer, cards, saveTransaction, removeTransaction, showToast, showError, format, ruleFor, guest, merchants, merchantFor, saveTransfer, removeTransfer, revertTransfer, convertToTransfer, categories } = useAppData()
   const { drawer } = useAppUI()
   const { open, editing, preset } = drawer
   const [form, setForm] = useState(emptyForm)
@@ -479,7 +478,7 @@ export default function TransactionDrawer () {
           </Field>
 
           {form.splits.length > 0 ? (
-            <SplitEditor form={form} patch={patch} total={form.amount} categories={isIncome ? INCOME : EXPENSE} error={errors.split} />
+            <SplitEditor form={form} patch={patch} total={form.amount} categories={isIncome ? categories.income : categories.expense} error={errors.split} />
           ) : (
           <div className='flex flex-col gap-2.25'>
             <div className='flex items-center justify-between'>
@@ -493,7 +492,7 @@ export default function TransactionDrawer () {
               </button>
             </div>
             <div className='flex flex-wrap gap-1.5'>
-              {(isIncome ? INCOME : EXPENSE).map(([label, icon]) => {
+              {(isIncome ? categories.income : categories.expense).map(([label, icon]) => {
                 const selected = form.category === label
                 return (
                   <button
